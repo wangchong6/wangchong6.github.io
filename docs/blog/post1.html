@@ -8,7 +8,7 @@
 
 <meta name="dcterms.date" content="2025-09-05">
 
-<title>post1: Neural ODE Processes – WANG Chong</title>
+<title>Blog1: Neural ODE Processes – WANG Chong</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -179,7 +179,7 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">post1: Neural ODE Processes</h1>
+<h1 class="title">Blog1: Neural ODE Processes</h1>
   <div class="quarto-categories">
     <div class="quarto-category">paper</div>
     <div class="quarto-category">ndp</div>
@@ -238,15 +238,31 @@ where <span class="math inline">\(\mathcal{T} = [t_0, \infty), \quad \mathcal{Y}
 <section id="neural-processes" class="level4">
 <h4 class="anchored" data-anchor-id="neural-processes">3.2 Neural Processes</h4>
 <p>A Neural Process represents one concrete instance of <span class="math inline">\(F\)</span> by a global latent variable <span class="math inline">\(z\)</span> that captures the variability of <span class="math inline">\(F\)</span>; thus we have <span class="math inline">\(F(x_i) = g(x_i, z)\)</span>.</p>
-<p>For a given context set <span class="math inline">\(\mathbb{C} = \{(x_i, y_i)\}_{i \in I_{\mathbb{C}}}\)</span> and a target set <span class="math inline">\(x_{1:n}, y_{1:n}\)</span>, the generative process is</p>
-<p><span class="math inline">\(p(y_{1:n},z|x_{1:n},\mathbb{C}) = p(z|\mathbb{C})\prod_{i=1}^n \mathcal{N}(y_i \mid g(x_i, z), \sigma^2)\)</span>,</p>
+<p>For a given context set <span class="math inline">\(\mathbb{C} = \{(x_i, y_i)\}_{i \in I_{\mathbb{C}}}\)</span> and a target set <span class="math inline">\(x_{1:n}, y_{1:n}\)</span>, the generative process is <span class="math display">\[
+p(y_{1:n},z|x_{1:n},\mathbb{C}) = p(z|\mathbb{C})\prod_{i=1}^n \mathcal{N}(y_i \mid g(x_i, z), \sigma^2)
+\]</span></p>
 </section>
 <section id="neural-ode-processes-ndps" class="level4">
 <h4 class="anchored" data-anchor-id="neural-ode-processes-ndps">3.3 Neural ODE Processes (NDPs)</h4>
+<p>In NDPs, the latent state at a given time is found by evolving a Neural ODE: <span class="math display">\[
+l(t_i) = l(t_0) + \int_{t_0}^{t_i} f_{\theta}(l(t), d, t) dt
+\]</span></p>
+<p>where <span class="math inline">\(f_{\theta}\)</span> is a neural network that models the derivative of the latent state <span class="math inline">\(l(t)\)</span> with respect to time <span class="math inline">\(t\)</span>. And we allow <span class="math inline">\(d\)</span> to modulate the derivative of this ODE by acting as a global control signal.</p>
+<p>Ultimately, for fixed initial conditions, this results in an uncertainty over the ODE trajectories.</p>
 </section>
 </section>
 <section id="results" class="level2">
 <h2 class="anchored" data-anchor-id="results">4 Results</h2>
+<div id="fig-ndp" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ndp-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="p1-figure3.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:80.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ndp-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: NP and NDP models for the sine data
+</figcaption>
+</figure>
+</div>
 </section>
 <section id="impact" class="level2">
 <h2 class="anchored" data-anchor-id="impact">5 Impact</h2>
